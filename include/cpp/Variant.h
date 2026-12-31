@@ -516,12 +516,15 @@ namespace cpp
            }
          case typeBool:
             if (!inPtr) return 1;
-            return valBool==(bool)(inPtr->__ToInt()) ? 1 : 0;
+            return valBool==(bool)(inPtr->__ToInt()) ? 0 : (valBool > (bool)(inPtr->__ToInt()) ? 1 : -1);
          case typeString:
             if (!inPtr) return valStringPtr ? 1 : 0;
             if (inPtr->__GetType()!=vtString)
                return 1;
-            return String(valStringPtr, valStringLen)==inPtr->toString() ? 1 : 0;
+            {
+               int diff = String(valStringPtr, valStringLen).compare(inPtr->toString());
+               return diff<0 ? -1 : diff==0 ? 0 : 1;
+            }
          case typeObject:
             return valObject->__Compare( inPtr );
          default: ;
@@ -553,11 +556,14 @@ namespace cpp
               return diff<0 ? -1 : diff==0 ? 0 : 1;
            }
          case typeBool:
-            return valBool==(bool)(inVar.asInt()) ? 1 : 0;
+            return valBool==(bool)(inVar.asInt()) ? 0 : (valBool > (bool)(inVar.asInt()) ? 1 : -1);
          case typeString:
-            if (inVar.type!=typeString)
-               return 1;
-            return String(valStringPtr, valStringLen)==inVar.asString();
+            {
+               if (inVar.type!=typeString)
+                  return 1;
+               int diff = String(valStringPtr, valStringLen).compare(inVar.asString());
+               return diff<0 ? -1 : diff==0 ? 0 : 1;
+            }
          case typeObject:
             if (!valObject)
                return 1;

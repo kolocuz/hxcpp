@@ -356,7 +356,7 @@ const wchar_t *api_val_wstring(neko_value  arg1)
        {
            int c2 = b[i++];
            int c3 = b[i++];
-           result[l++] = ( ((c & 0x0F) << 18) | ((c2 & 0x7F) << 12) | ((c3 << 6) & 0x7F) | (b[i++] & 0x7F) );
+           result[l++] = ( ((c & 0x0F) << 18) | ((c2 & 0x7F) << 12) | ((c3 & 0x7F) << 6) | (b[i++] & 0x7F) );
        }
    }
    result[l] = '\0';

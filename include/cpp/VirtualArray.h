@@ -547,7 +547,7 @@ public:
    {
       checkBase();
       if (store==hx::arrayEmpty)
-         return inOther->__length() == 0;
+         return inOther->__length() == 0 ? 0 : -1;
       return base->__memcmp(inOther);
    }
    inline void blit(int inDestElement,  cpp::VirtualArray inSourceArray, int inSourceElement, int inElementCount)

@@ -42,7 +42,7 @@ inline const char *to_utf8(const T *inStr,int &ioLen,hx::IStringAlloc *inAlloc)
       int c = inStr[i];
       if ( sizeof(T)==2 && c>=0xd800)
       {
-         int peek = i+1<n ? 0xdc00 : inStr[i+1];
+         int peek = i+1<n ? inStr[i+1] : 0xdc00;
          if (peek<0xdc00)
             peek = 0xdc00;
          c = 0x10000 | ((c-0xd800)  << 10) | (peek-0xdc00);
